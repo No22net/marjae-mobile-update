@@ -1,0 +1,264 @@
+# مرجع موبایل ایران — نسخه بازطراحی‌شده با Next.js
+
+بازطراحی کامل و مدرن فرانت‌اند سایت [mobile.ir](https://www.mobile.ir/) با **Next.js 15 (App Router)**، **React 19**، **TypeScript** و **Tailwind CSS**. طراحی از صفر، کاملاً راست‌به‌چپ (RTL)، واکنش‌گرا (Mobile-First) و آماده اجرا روی **Docker** است.
+
+> این پروژه یک بازطراحی مستقل و آموزشی است؛ داده‌های متنی و تصاویر نمونه از صفحات عمومی سایت اصلی برداشت شده‌اند و هیچ ارتباط رسمی با mobile.ir ندارد.
+
+![Next.js](https://img.shields.io/badge/Next.js-15.1-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
+
+---
+
+## نماهایی از پروژه
+
+### دسکتاپ
+
+![صفحه اصلی — نسخه دسکتاپ](screenshots/home-desktop.png)
+
+| اخبار | گوشی‌ها |
+| --- | --- |
+| ![اخبار](screenshots/news-desktop.png) | ![گوشی‌ها](screenshots/phones-desktop.png) |
+
+| صفحه محصول | جدول قیمت‌ها |
+| --- | --- |
+| ![مشخصات محصول](screenshots/phone-detail-desktop.png) | ![قیمت‌ها](screenshots/prices-desktop.png) |
+
+| بررسی‌های تخصصی | ویدئوها |
+| --- | --- |
+| ![بررسی‌ها](screenshots/reviews-desktop.png) | ![ویدئوها](screenshots/videos-desktop.png) |
+
+| فروشگاه‌ها | ابزار مقایسه |
+| --- | --- |
+| ![فروشگاه‌ها](screenshots/shops-desktop.png) | ![مقایسه](screenshots/compare-desktop.png) |
+
+| بازار کاربران | سیم‌کارت‌ها |
+| --- | --- |
+| ![گوشی‌های فروشی کاربران](screenshots/used-phones-desktop.png) | ![سیم‌کارت‌ها](screenshots/simcards-desktop.png) |
+
+| جزئیات بررسی | جزئیات خبر |
+| --- | --- |
+| ![بررسی تخصصی](screenshots/review-detail-desktop.png) | ![خبر](screenshots/article-desktop.png) |
+
+### موبایل (۳۹۰px)
+
+| صفحه اصلی | منوی موبایل | جدول قیمت‌ها |
+| --- | --- | --- |
+| ![موبایل — صفحه اصلی](screenshots/home-mobile.png) | ![منوی موبایل](screenshots/mobile-menu.png) | ![موبایل — قیمت‌ها](screenshots/prices-mobile.png) |
+
+| صفحه محصول | اخبار | جزئیات خبر |
+| --- | --- | --- |
+| ![موبایل — محصول](screenshots/phone-detail-mobile.png) | ![موبایل — اخبار](screenshots/news-mobile.png) | ![موبایل — خبر](screenshots/article-mobile.png) |
+
+| گوشی‌ها | بررسی‌ها | مقایسه |
+| --- | --- | --- |
+| ![موبایل — گوشی‌ها](screenshots/phones-mobile.png) | ![موبایل — بررسی‌ها](screenshots/reviews-mobile.png) | ![موبایل — مقایسه](screenshots/compare-mobile.png) |
+
+اسکرین‌شات کامل صفحه اصلی (دسکتاپ): [`screenshots/home-full.png`](screenshots/home-full.png)
+
+---
+
+## چه چیزی ساخته شده است؟
+
+- **طراحی از صفر و مدرن**: پالت رنگی تیره/روشن با رنگ اصلی لیمویی (`#C9F73A`)، بنفش (`#6D5BF7`) و پس‌زمینه کاغذی (`#F4F3EE`)؛ کارت‌های گرد، شیشه‌ای (Glassmorphism) در هدر و نوار پایین موبایل، تایپوگرافی درشت فارسی و گریدهای تحریریه‌ای.
+- **فونت فارسی Vazirmatn** به‌صورت محلی (بدون وابستگی به CDN) با ۶ وزن.
+- **کاملاً RTL** با `lang="fa"` و `dir="rtl"` و اعداد فارسی در سراسر رابط.
+- **ریسپانسیو کامل**: از موبایل ۳۶۰px تا مانیتورهای بزرگ؛ هدر چسبان با منوی کشویی، نوار ناوبری پایین (Mobile Dock) و کارت‌هایی که روی موبایل به‌صورت تک‌ستونی/دو‌ستونی می‌شوند.
+- **همه صفحات اصلی سایت** به‌صورت استاتیک تولید می‌شوند (۹۷ صفحه) و بدون بک‌اند کار می‌کنند.
+- **جستجوی زنده** در هدر (گوشی‌ها و اخبار) + فیلترها و مرتب‌سازی سمت کلاینت در صفحات اخبار، گوشی‌ها، قیمت‌ها، آگهی‌ها، سیم‌کارت‌ها و فروشگاه‌ها.
+- **ابزار مقایسه دو گوشی** با هایلایت تفاوت مشخصات.
+- **Docker چندمرحله‌ای** بر پایه خروجی `standalone` نکست با کاربر غیرroot و ایمیج سبک Alpine.
+
+---
+
+## صفحات پروژه
+
+| مسیر | صفحه | امکانات |
+| --- | --- | --- |
+| `/` | صفحه اصلی | هیرو تحریریه‌ای، نبض بازار، ابزارهای سریع، آخرین اخبار، نوار متحرک قیمت‌ها، بررسی‌ها، بازار کاربران، ویدئوها، فروشگاه‌ها، برندها و آمار |
+| `/news` | فهرست اخبار | فیلتر دسته‌بندی، جستجوی زنده |
+| `/news/[slug]` | جزئیات خبر | متن کامل، باکس مشخصات سریع، برچسب‌ها، اخبار مرتبط |
+| `/phones` | فهرست محصولات | فیلتر برند/دسته (گوشی، تبلت، ساعت)، جستجو، ۵ حالت مرتب‌سازی، پشتیبانی از `?brand=` |
+| `/phones/[slug]` | مشخصات محصول | مشخصات گروه‌بندی‌شده، امتیاز، بازه قیمت، فروشندگان، محصولات مشابه |
+| `/prices` | جدول قیمت‌ها | جدول دسکتاپ + کارت موبایل، فیلتر برند، جستجو، مرتب‌سازی قیمت |
+| `/reviews` | بررسی‌های تخصصی | کارت‌های بررسی با امتیاز |
+| `/reviews/[slug]` | جزئیات بررسی | نقاط قوت/ضعف، امتیاز نهایی، بررسی‌های مرتبط |
+| `/videos` | ویدئوها | گرید ویدئوها با مدت‌زمان و بازدید |
+| `/videos/[slug]` | جزئیات ویدئو | پخش‌کننده (تعبیه یوتیوب برای ویدئوهای دارای شناسه)، ویدئوهای پیشنهادی |
+| `/used-phones` | آگهی‌های گوشی کاربران | فیلتر وضعیت/برند/شهر، جستجو، مرتب‌سازی |
+| `/used-phones/[id]` | جزئیات آگهی | مشخصات آگهی، توضیحات فروشنده، نکات ایمنی |
+| `/simcards` | آگهی‌های سیم‌کارت | فیلتر اپراتور/نوع، نمایش فقط شماره‌های رند، جستجوی شماره |
+| `/simcards/[id]` | جزئیات سیم‌کارت | اطلاعات خط، تماس فروشنده، آگهی‌های مشابه |
+| `/shops` | فهرست فروشگاه‌ها | فیلتر استان، جستجو |
+| `/shops/[slug]` | پروفایل فروشگاه | آدرس، ساعات کاری، گوشی‌های موجود در فروشگاه |
+| `/compare` | مقایسه گوشی‌ها | انتخاب دو محصول، جدول مقایسه، پشتیبانی از `?add=slug` |
+| `not-found` | صفحه ۴۰۴ | طراحی اختصاصی |
+
+---
+
+## تکنولوژی‌ها
+
+| بخش | ابزار |
+| --- | --- |
+| فریم‌ورک | Next.js 15.1 (App Router، `output: "standalone"`) |
+| UI | React 19، Tailwind CSS 3.4، Lucide Icons |
+| زبان | TypeScript 5.7 (strict) |
+| فونت | Vazirmatn (محلی در `public/fonts`) |
+| کانتینر | Docker (multi-stage، `node:22-alpine`) |
+| داده | فایل‌های TypeScript استاتیک در `src/lib/data` |
+
+---
+
+## اجرای پروژه
+
+### پیش‌نیاز
+- Node.js 18.18 یا بالاتر (توصیه: 22)
+- npm
+
+### اجرای محلی (توسعه)
+
+```bash
+npm install
+npm run dev
+```
+
+سپس آدرس [http://127.0.0.1:3000](http://127.0.0.1:3000) را باز کنید.
+
+### ساخت و اجرای نسخه تولید
+
+```bash
+npm run build
+npm run start
+```
+
+### بررسی نوع‌ها
+
+```bash
+npm run typecheck
+```
+
+---
+
+## اجرا با Docker
+
+### ۱) ساخت و اجرای دستی
+
+```bash
+docker build -t marja-mobile:latest .
+docker run -d --name marja-mobile -p 3000:3000 --restart unless-stopped marja-mobile:latest
+```
+
+### ۲) اجرا با Docker Compose
+
+```bash
+docker compose up -d --build
+```
+
+سپس سایت روی [http://localhost:3000](http://localhost:3000) در دسترس است.
+
+دستورهای مفید:
+
+```bash
+docker logs -f marja-mobile     # مشاهده لاگ‌ها
+docker stop marja-mobile        # توقف
+docker rm -f marja-mobile       # حذف کانتینر
+```
+
+**مشخصات ایمیج:** چندمرحله‌ای (deps → builder → runner)، بر پایه `node:22-alpine`، خروجی `standalone` نکست، اجرا با کاربر غیرroot (`nextjs`) و پورت `3000`.
+
+### تست‌های انجام‌شده روی کانتینر
+
+- ساخت ایمیج با `docker build` بدون خطا.
+- اجرای کانتینر و پاسخ `200 OK` برای تمام مسیرهای اصلی: `/`، `/news`، `/news/introducing-xiaomi-18`، `/phones`، `/phones/xiaomi-18`، `/prices`، `/reviews`، `/reviews/vivo-x300-pro`، `/videos`، `/videos/xiaomi-17-pro-max-hands-on`، `/used-phones`، `/used-phones/320681`، `/simcards`، `/simcards/480863`، `/shops`، `/shops/alzahra`، `/compare`.
+- بررسی نبود سرریز افقی (horizontal overflow) در عرض ۳۹۰px و ۱۴۴۰px برای همه مسیرها.
+- بررسی تعامل‌ها با مرورگر واقعی: جستجوی هدر، فیلتر دسته‌بندی اخبار، فیلتر برند گوشی‌ها، فیلتر برند قیمت‌ها، فیلتر آگهی‌ها، فیلتر سیم‌کارت‌های رند، فیلتر استان فروشگاه‌ها، تغییر انتخاب در مقایسه و منوی کشویی موبایل.
+
+---
+
+## ساختار پروژه
+
+```
+marja-mobile/
+├─ public/
+│  ├─ fonts/                  # Vazirmatn (۶ وزن woff2)
+│  ├─ images/
+│  │  ├─ articles/            # تصاویر اصلی اخبار (دانلودشده از mobile.ir)
+│  │  ├─ news/                # تامبنیل اخبار
+│  │  ├─ phones/              # تصاویر گوشی‌ها، تبلت و ساعت
+│  │  ├─ reviews/             # تصاویر بررسی‌ها
+│  │  └─ videos/              # کاور ویدئوها
+│  └─ logo.png
+├─ screenshots/               # اسکرین‌شات‌های پروژه (دسکتاپ و موبایل)
+├─ src/
+│  ├─ app/
+│  │  ├─ layout.tsx           # چیدمان RTL، هدر، فوتر، داک موبایل، متادیتا
+│  │  ├─ page.tsx             # صفحه اصلی
+│  │  ├─ globals.css          # فونت‌ها، متغیرها و ابزارهای استایل
+│  │  ├─ icon.svg             # فاوآیکون
+│  │  ├─ not-found.tsx        # صفحه ۴۰۴
+│  │  ├─ news/…               # فهرست و جزئیات اخبار
+│  │  ├─ phones/…             # فهرست و مشخصات محصولات
+│  │  ├─ prices/              # جدول قیمت‌ها
+│  │  ├─ reviews/…            # فهرست و جزئیات بررسی‌ها
+│  │  ├─ videos/…             # فهرست و جزئیات ویدئوها
+│  │  ├─ used-phones/…        # آگهی‌های گوشی
+│  │  ├─ simcards/…           # آگهی‌های سیم‌کارت
+│  │  ├─ shops/…              # فهرست و پروفایل فروشگاه‌ها
+│  │  └─ compare/             # ابزار مقایسه
+│  ├─ components/             # Header، Footer، SearchBox، MobileDock،
+│  │                          # NewsExplorer، PhonesExplorer، PricesExplorer،
+│  │                          # UsedPhonesExplorer، SimcardsExplorer،
+│  │                          # ShopsExplorer، CompareTool و ui
+│  └─ lib/
+│     ├─ data/                # داده‌های استاتیک (news, phones, market, content)
+│     ├─ nav.ts               # آیتم‌های ناوبری
+│     └─ utils.ts             # قالب‌بندی اعداد و قیمت فارسی
+├─ Dockerfile
+├─ docker-compose.yml
+├─ .dockerignore
+├─ next.config.ts
+├─ tailwind.config.ts
+├─ postcss.config.mjs
+├─ tsconfig.json
+└─ package.json
+```
+
+---
+
+## دارایی‌ها و منابع
+
+- **تصاویر محصولات، اخبار، بررسی‌ها و ویدئوها** از دامنه `s.mobile.ir` (کش تصاویر سایت اصلی) دانلود و در `public/images` قرار گرفته‌اند.
+- **لوگوی اصلی** در `public/images/logo.png` نگهداری شده و لوگوی هدر به‌صورت برداری و بازطراحی‌شده با آیکون است.
+- **فونت Vazirmatn** نسخه ۳۳ از مخزن رسمی (rastikerdar/vazirmatn) دانلود شده است.
+- **متن‌ها و قیمت‌ها** نمونه‌هایی از صفحات عمومی mobile.ir در تاریخ آذر ۱۴۰۵ هستند و در فایل‌های `src/lib/data` به‌صورت ساخت‌یافته نگهداری می‌شوند.
+
+## محدودیت‌ها
+
+- این پروژه **فقط فرانت‌اند** است: بک‌اند، پایگاه داده، احراز هویت، پرداخت و ارسال آگهی واقعی ندارد.
+- دکمه‌هایی مانند «تماس با فروشنده» یا «درج آگهی رایگان» در این نسخه نمایشی هستند و فرمی ارسال نمی‌کنند.
+- داده‌ها استاتیک هستند و قیمت‌ها به‌صورت لحظه‌ای از سرور دریافت نمی‌شوند.
+- چهار ویدئوی دارای شناسه واقعی یوتیوب به‌صورت `iframe` (دامنه `youtube-nocookie.com`) پخش می‌شوند؛ بقیه فقط کاور و جزئیات دارند.
+
+---
+
+## انتشار روی گیت‌هاب
+
+اگر مخزن گیت‌هاب از قبل ساخته شده است:
+
+```bash
+git remote add origin https://github.com/<USERNAME>/<REPO>.git
+git branch -M main
+git push -u origin main
+```
+
+یا اگر مخزن ساخته نشده، ابتدا یک مخزن خالی (بدون README و .gitignore) در گیت‌هاب بسازید و سپس دستورهای بالا را اجرا کنید.
+
+> توجه: پوشه‌های `node_modules` و `.next` در `.gitignore` هستند و در مخزن قرار نمی‌گیرند؛ اما پوشه `screenshots` برای نمایش در README در مخزن قرار دارد.
+
+---
+
+## مجوز و سلب مسئولیت
+
+این پروژه صرفاً یک نمونه بازطراحی رابط کاربری برای اهداف نمایشی و آموزشی است. تمامی حقوق محتوای متنی و تصویری متعلق به صاحبان اصلی آن (mobile.ir) است.
