@@ -29,15 +29,15 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
     <div>
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <div className="rounded-3xl border border-ink/[0.07] bg-white p-5">
-          <p className="text-[11.5px] text-ink/45">قیمت‌های ثبت‌شده در این صفحه</p>
+          <p className="text-meta text-ink/45">قیمت‌های ثبت‌شده در این صفحه</p>
           <p className="num mt-1 text-2xl font-black">{toFa(rows.length)}</p>
         </div>
         <div className="rounded-3xl bg-ink p-5 text-white">
-          <p className="text-[11.5px] text-white/45">ارزان‌ترین قیمت امروز</p>
-          <p className="num mt-1 text-xl font-black text-lime">{formatToman(cheapest)}</p>
+          <p className="text-meta text-white/45">ارزان‌ترین قیمت امروز</p>
+          <p className="num mt-1 text-xl font-black text-accent-300">{formatToman(cheapest)}</p>
         </div>
-        <div className="rounded-3xl bg-lime p-5">
-          <p className="text-[11.5px] text-ink/60">فروشگاه‌های فعال در جدول</p>
+        <div className="rounded-3xl border border-brand-100 bg-accent-soft p-5">
+          <p className="text-meta text-ink/60">فروشگاه‌های فعال در جدول</p>
           <p className="num mt-1 text-2xl font-black">{toFa(new Set(rows.map((r) => r.shop)).size)}</p>
         </div>
       </div>
@@ -51,13 +51,13 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
               onChange={(e) => setQ(e.target.value)}
               placeholder="جستجوی گوشی یا فروشگاه…"
               aria-label="جستجوی قیمت"
-              className="h-11 w-full rounded-full border border-ink/10 bg-paper pr-10 pl-4 text-[13px] outline-none transition-colors focus:border-ink focus:bg-white"
+              className="h-11 w-full rounded-full border border-ink/10 bg-paper pr-10 pl-4 text-small outline-none transition-colors focus:border-ink focus:bg-white"
             />
           </div>
           <button
             type="button"
             onClick={() => setSort((s) => (s === "asc" ? "desc" : "asc"))}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/10 px-4 text-[12.5px] font-bold transition-colors hover:border-ink hover:bg-ink hover:text-lime"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-ink/10 px-4 text-small font-bold transition-colors hover:border-ink hover:bg-ink hover:text-accent-300"
           >
             <ArrowUpDown className="h-4 w-4" />
             {sort === "asc" ? "ارزان‌ترین به گران‌ترین" : "گران‌ترین به ارزان‌ترین"}
@@ -68,8 +68,8 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
             type="button"
             onClick={() => setBrand("all")}
             className={cn(
-              "shrink-0 rounded-full px-4 py-2 text-[12.5px] font-bold transition-colors",
-              brand === "all" ? "bg-ink text-lime" : "bg-paper text-ink/60 hover:text-ink"
+              "shrink-0 rounded-full px-4 py-2 text-small font-bold transition-colors",
+              brand === "all" ? "bg-ink text-accent-300" : "bg-paper text-ink/60 hover:text-ink"
             )}
           >
             همه برندها
@@ -80,8 +80,8 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
               type="button"
               onClick={() => setBrand(b.slug)}
               className={cn(
-                "shrink-0 rounded-full px-4 py-2 text-[12.5px] font-bold transition-colors",
-                brand === b.slug ? "bg-ink text-lime" : "bg-paper text-ink/60 hover:text-ink"
+                "shrink-0 rounded-full px-4 py-2 text-small font-bold transition-colors",
+                brand === b.slug ? "bg-ink text-accent-300" : "bg-paper text-ink/60 hover:text-ink"
               )}
             >
               {b.fa}
@@ -101,7 +101,7 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
           <div className="hidden overflow-hidden rounded-3xl border border-ink/[0.07] bg-white md:block">
             <table className="w-full text-right">
               <thead>
-                <tr className="border-b border-ink/[0.07] bg-paper text-[11.5px] text-ink/50">
+                <tr className="border-b border-ink/[0.07] bg-paper text-meta text-ink/50">
                   <th className="px-5 py-4 font-semibold">گوشی</th>
                   <th className="px-4 py-4 font-semibold">قیمت (تومان)</th>
                   <th className="px-4 py-4 font-semibold">فروشگاه</th>
@@ -119,36 +119,36 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
                           <Image src={r.phone.image} alt={r.phone.name} width={44} height={54} className="h-full w-full object-contain" />
                         </span>
                         <span>
-                          <span className="block text-[13px] font-extrabold transition-colors group-hover:text-violet">
+                          <span className="block text-small font-extrabold transition-colors group-hover:text-accent-600">
                             {r.phone.faName}
                           </span>
-                          <span className="block text-[11px] text-ink/40" dir="ltr">
+                          <span className="block text-cap text-ink/40" dir="ltr">
                             {r.phone.name}
                           </span>
                         </span>
                       </Link>
                     </td>
-                    <td className="num whitespace-nowrap px-4 py-4 text-[13.5px] font-black">
+                    <td className="num whitespace-nowrap px-4 py-4 text-body font-black">
                       {formatToman(r.price)}
                       {r.price === cheapest && (
-                        <span className="mr-2 rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-bold text-emerald-700">
+                        <span className="mr-2 rounded-full bg-emerald-50 px-2 py-0.5 text-cap font-bold text-emerald-700">
                           کمترین قیمت
                         </span>
                       )}
                     </td>
-                    <td className="px-4 py-4 text-[12.5px] font-semibold">
-                      <Link href={`/shops/${r.shopSlug}`} className="inline-flex items-center gap-1.5 hover:text-violet">
+                    <td className="px-4 py-4 text-small font-semibold">
+                      <Link href={`/shops/${r.shopSlug}`} className="inline-flex items-center gap-1.5 hover:text-accent-600">
                         <Store className="h-3.5 w-3.5 text-ink/35" />
                         {r.shop}
                       </Link>
                     </td>
-                    <td className="px-4 py-4 text-[11.5px] text-ink/55">
+                    <td className="px-4 py-4 text-meta text-ink/55">
                       <span className="inline-flex items-center gap-1.5">
-                        <ShieldCheck className="h-3.5 w-3.5 text-violet" />
+                        <ShieldCheck className="h-3.5 w-3.5 text-accent-600" />
                         {r.warranty}
                       </span>
                     </td>
-                    <td className="px-4 py-4 text-[12px] text-ink/55">
+                    <td className="px-4 py-4 text-meta text-ink/55">
                       <span className="inline-flex items-center gap-1">
                         <MapPin className="h-3 w-3" />
                         {r.city}
@@ -157,7 +157,7 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
                     <td className="px-4 py-4">
                       <Link
                         href={`/phones/${r.phone.slug}`}
-                        className="grid h-9 w-9 place-items-center rounded-full bg-ink text-lime transition-colors hover:bg-violet hover:text-white"
+                        className="grid h-9 w-9 place-items-center rounded-full bg-ink text-accent-300 transition-colors hover:bg-accent hover:text-white"
                         aria-label="مشاهده مشخصات"
                       >
                         <ArrowLeft className="h-4 w-4" />
@@ -181,9 +181,9 @@ export function PricesExplorer({ phones, brands }: { phones: Phone[]; brands: { 
                   <Image src={r.phone.image} alt={r.phone.name} width={48} height={60} className="h-full w-full object-contain" />
                 </span>
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-[13px] font-extrabold">{r.phone.faName}</span>
-                  <span className="num mt-0.5 block text-[13.5px] font-black text-violet">{formatToman(r.price)}</span>
-                  <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[10.5px] text-ink/45">
+                  <span className="block truncate text-small font-extrabold">{r.phone.faName}</span>
+                  <span className="num mt-0.5 block text-body font-black text-accent-600">{formatToman(r.price)}</span>
+                  <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-cap text-ink/45">
                     <span className="inline-flex items-center gap-1">
                       <Store className="h-3 w-3" />
                       {r.shop}

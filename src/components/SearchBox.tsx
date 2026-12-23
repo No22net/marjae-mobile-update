@@ -48,7 +48,7 @@ export function SearchBox({ autoFocus, dark, onClose }: Props) {
           className={cn(
             "h-12 w-full rounded-2xl pr-11 pl-4 text-sm outline-none transition-colors",
             dark
-              ? "border border-white/10 bg-white/5 text-white placeholder:text-white/35 focus:border-lime/60"
+              ? "border border-white/10 bg-white/5 text-white placeholder:text-white/35 focus:border-accent-300/60"
               : "border border-ink/10 bg-white text-ink placeholder:text-ink/35 focus:border-ink"
           )}
         />
@@ -77,9 +77,9 @@ export function SearchBox({ autoFocus, dark, onClose }: Props) {
               )}
             >
               <span className={cn("font-bold", dark ? "text-white" : "text-ink")}>
-                {p.faName} <span className="text-xs font-medium opacity-50">{p.name}</span>
+                {p.faName} <span className="text-meta font-medium opacity-50">{p.name}</span>
               </span>
-              <span className={cn("num shrink-0 text-xs", dark ? "text-lime" : "text-violet")}>
+              <span className={cn("num shrink-0 text-meta", dark ? "text-accent-300" : "text-accent-600")}>
                 {formatToman(p.price)}
               </span>
             </Link>

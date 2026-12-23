@@ -22,7 +22,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0F14",
+  themeColor: "#0F3370",
   width: "device-width",
   initialScale: 1,
 };
@@ -32,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="fa" dir="rtl">
       <body className="min-h-screen bg-paper font-sans text-ink antialiased">
         <Header />
-        <main className="pb-20 md:pb-0">{children}</main>
+        <main className="pb-28 md:pb-0">{children}</main>
         <Footer />
         <MobileDock />
       </body>

@@ -15,7 +15,6 @@ import {
   Star,
   Tags,
   TrendingUp,
-  Users,
 } from "lucide-react";
 import { brands, news, phones, reviews, shops, simCards, usedPhones, videos } from "@/lib/data";
 import { formatNumber, formatToman, toFa } from "@/lib/utils";
@@ -44,13 +43,13 @@ export default function HomePage() {
     <>
       {/* ================= HERO ================= */}
       <section className="relative overflow-hidden">
-        <div className="pointer-events-none absolute -right-40 -top-24 h-[420px] w-[420px] rounded-full bg-lime/35 blur-3xl" />
-        <div className="pointer-events-none absolute -left-32 top-40 h-[360px] w-[360px] rounded-full bg-violet/15 blur-3xl" />
+        <div className="pointer-events-none absolute -right-40 -top-24 h-[420px] w-[420px] rounded-full bg-brand-400/25 blur-3xl" />
+        <div className="pointer-events-none absolute -left-32 top-40 h-[360px] w-[360px] rounded-full bg-brand-300/30 blur-3xl" />
 
         <div className="relative mx-auto max-w-7xl px-4 pt-6 sm:px-6 lg:pt-10">
           <div className="grid gap-4 lg:grid-cols-12">
             {/* featured */}
-            <article className="group relative flex min-h-[440px] flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:min-h-[520px] sm:p-9 lg:col-span-7">
+            <article className="group relative flex min-h-[400px] min-w-0 flex-col justify-end overflow-hidden rounded-[2rem] bg-ink p-5 text-white sm:min-h-[520px] sm:p-9 lg:col-span-7">
               <Image
                 src={hero.image}
                 alt={hero.title}
@@ -59,36 +58,36 @@ export default function HomePage() {
                 sizes="(max-width: 1024px) 100vw, 58vw"
                 className="object-cover opacity-55 transition-transform duration-[1200ms] group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/80 to-ink/20" />
+              <div className="absolute inset-0 bg-linear-to-t from-ink via-ink/80 to-ink/20" />
               <div className="absolute inset-0 grid-pattern opacity-60" />
 
               <div className="relative">
                 <div className="mb-4 flex flex-wrap items-center gap-2">
                   <CategoryPill tone="lime">پرونده ویژه</CategoryPill>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/75">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-cap text-white/75">
                     <CalendarDays className="h-3.5 w-3.5" />
                     {hero.date}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/75">
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 text-cap text-white/75">
                     <Clock className="h-3.5 w-3.5" />
                     {toFa(hero.readTime)} دقیقه مطالعه
                   </span>
                 </div>
-                <h1 className="text-balance max-w-2xl text-[24px] font-black leading-[1.6] sm:text-[34px] sm:leading-[1.55]">
+                <h1 className="text-balance max-w-2xl text-[clamp(1.4rem,1.05rem+1.6vw,2.125rem)] font-black leading-[1.7] sm:leading-[1.55]">
                   {hero.title}
                 </h1>
                 <p className="mt-4 hidden max-w-xl text-sm leading-7 text-white/65 sm:block">{hero.excerpt}</p>
                 <div className="mt-7 flex flex-wrap items-center gap-3">
                   <Link
                     href={`/news/${hero.slug}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-lime px-6 py-3 text-sm font-black text-ink shadow-lime transition-transform hover:-translate-y-0.5"
+                    className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3 text-sm font-black text-white shadow-brand transition-transform hover:-translate-y-0.5"
                   >
                     خواندن گزارش کامل
                     <ArrowLeft className="h-4 w-4" />
                   </Link>
                   <Link
                     href="/phones/xiaomi-18"
-                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-lime hover:text-lime"
+                    className="inline-flex items-center gap-2 rounded-full border border-white/20 px-5 py-3 text-sm font-bold text-white transition-colors hover:border-accent-300 hover:text-accent-300"
                   >
                     مشخصات شیائومی ۱۸
                   </Link>
@@ -97,38 +96,38 @@ export default function HomePage() {
             </article>
 
             {/* side */}
-            <div className="flex flex-col gap-4 lg:col-span-5">
+            <div className="flex min-w-0 flex-col gap-4 lg:col-span-5">
               {sideNews.map((n) => (
                 <Link
                   key={n.id}
                   href={`/news/${n.slug}`}
-                  className="card-hover group flex flex-1 items-stretch gap-4 rounded-3xl border border-ink/[0.07] bg-white p-4"
+                  className="card-hover group flex flex-1 items-stretch gap-3 rounded-3xl border border-ink/[0.07] bg-white p-3.5 sm:gap-4 sm:p-4"
                 >
-                  <span className="relative block h-full min-h-[120px] w-[110px] shrink-0 overflow-hidden rounded-2xl bg-ink/5 sm:w-[150px]">
+                  <span className="relative block h-full min-h-[104px] w-[96px] shrink-0 overflow-hidden rounded-2xl bg-ink/5 sm:min-h-[120px] sm:w-[150px]">
                     <Image src={n.image} alt={n.title} fill sizes="150px" className="object-cover transition-transform duration-700 group-hover:scale-105" />
                   </span>
-                  <span className="flex flex-1 flex-col py-1">
+                  <span className="flex min-w-0 flex-1 flex-col py-1">
                     <span className="mb-2 flex items-center gap-2">
                       <CategoryPill tone="violet">{n.category}</CategoryPill>
-                      <span className="text-[11px] text-ink/40">{n.date}</span>
+                      <span className="text-cap text-ink/40">{n.date}</span>
                     </span>
-                    <span className="text-balance text-[15px] font-extrabold leading-7 text-ink transition-colors group-hover:text-violet sm:text-base">
+                    <span className="text-balance text-body-lg font-extrabold leading-7 text-ink transition-colors group-hover:text-accent-600 sm:text-base">
                       {n.title}
                     </span>
-                    <span className="mt-auto hidden pt-2 text-[12.5px] leading-6 text-ink/50 sm:line-clamp-2">{n.excerpt}</span>
+                    <span className="mt-auto hidden pt-2 text-small leading-6 text-ink/50 sm:line-clamp-2">{n.excerpt}</span>
                   </span>
                 </Link>
               ))}
 
               {/* market pulse */}
-              <div className="relative overflow-hidden rounded-3xl bg-lime p-5">
+              <div className="relative overflow-hidden rounded-3xl bg-brand p-5 text-white">
                 <div className="pointer-events-none absolute -left-8 -top-8 h-32 w-32 rounded-full bg-white/30 blur-2xl" />
                 <div className="relative flex items-center justify-between">
-                  <div className="flex items-center gap-2 text-sm font-black text-ink">
+                  <div className="flex items-center gap-2 text-sm font-black text-white">
                     <TrendingUp className="h-4 w-4" />
                     نبض بازار امروز
                   </div>
-                  <Link href="/prices" className="inline-flex items-center gap-1 text-xs font-bold text-ink/70 hover:text-ink">
+                  <Link href="/prices" className="inline-flex items-center gap-1 text-meta font-bold text-white/75 hover:text-white">
                     همه قیمت‌ها
                     <ArrowLeft className="h-3.5 w-3.5" />
                   </Link>
@@ -138,15 +137,15 @@ export default function HomePage() {
                     <Link
                       key={p.slug}
                       href={`/phones/${p.slug}`}
-                      className="flex items-center justify-between gap-3 rounded-2xl bg-ink/[0.06] px-3.5 py-2.5 transition-colors hover:bg-ink hover:text-lime"
+                      className="flex items-center justify-between gap-3 rounded-2xl bg-white/10 px-3.5 py-2.5 transition-colors hover:bg-white hover:text-brand"
                     >
                       <span className="flex min-w-0 items-center gap-2.5">
-                        <span className="num grid h-6 w-6 shrink-0 place-items-center rounded-full bg-ink text-[11px] font-black text-lime">
+                        <span className="num grid h-6 w-6 shrink-0 place-items-center rounded-full bg-white text-cap font-black text-brand">
                           {toFa(i + 1)}
                         </span>
-                        <span className="truncate text-[13px] font-bold">{p.faName}</span>
+                        <span className="truncate text-small font-bold">{p.faName}</span>
                       </span>
-                      <span className="num shrink-0 text-[12.5px] font-black">{formatToman(p.price)}</span>
+                      <span className="num shrink-0 text-small font-black">{formatToman(p.price)}</span>
                     </Link>
                   ))}
                 </div>
@@ -155,21 +154,21 @@ export default function HomePage() {
           </div>
 
           {/* tools */}
-          <div className="mt-4 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="mt-3 grid grid-cols-2 gap-2.5 sm:mt-4 sm:gap-3 lg:grid-cols-4">
             {tools.map((t) => {
               const Icon = t.icon;
               return (
                 <Link
                   key={t.href}
                   href={t.href}
-                  className="card-hover group flex items-center gap-3.5 rounded-3xl border border-ink/[0.07] bg-white p-4 sm:p-5"
+                  className="card-hover group flex items-center gap-2.5 rounded-2xl border border-ink/[0.07] bg-white p-3 sm:gap-3.5 sm:rounded-3xl sm:p-5"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-ink text-lime transition-colors group-hover:bg-violet group-hover:text-white">
+                  <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-ink text-accent-300 transition-colors group-hover:bg-accent group-hover:text-white sm:h-12 sm:w-12 sm:rounded-2xl">
                     <Icon className="h-5 w-5" />
                   </span>
                   <span className="min-w-0">
-                    <span className="block text-[14px] font-extrabold text-ink">{t.title}</span>
-                    <span className="mt-0.5 hidden text-[11.5px] text-ink/50 sm:block">{t.desc}</span>
+                    <span className="block text-small font-extrabold leading-6 text-ink sm:text-body">{t.title}</span>
+                    <span className="mt-0.5 hidden text-meta text-ink/50 sm:block">{t.desc}</span>
                   </span>
                 </Link>
               );
@@ -179,7 +178,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= LATEST NEWS ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:pt-16 sm:px-6">
         <SectionHeader
           eyebrow="اخبار و خواندنی‌ها"
           title="تازه‌ترین اخبار دنیای موبایل"
@@ -194,11 +193,11 @@ export default function HomePage() {
       </section>
 
       {/* ================= PRICES ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:pt-16 sm:px-6">
         <div className="relative overflow-hidden rounded-[2rem] bg-ink p-6 text-white sm:rounded-[2.5rem] sm:p-10">
           <div className="pointer-events-none absolute inset-0 grid-pattern opacity-70" />
-          <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-violet/30 blur-3xl" />
-          <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-lime/15 blur-3xl" />
+          <div className="pointer-events-none absolute -left-20 top-10 h-72 w-72 rounded-full bg-accent/30 blur-3xl" />
+          <div className="pointer-events-none absolute -bottom-24 right-10 h-72 w-72 rounded-full bg-accent/15 blur-3xl" />
 
           <div className="relative">
             <SectionHeader
@@ -214,11 +213,11 @@ export default function HomePage() {
             <div className="fade-mask-x relative mb-7 overflow-hidden rounded-2xl border border-white/10 bg-white/[0.04] py-3">
               <div className="flex w-max animate-marquee items-center gap-8 whitespace-nowrap">
                 {[...tickerPhones, ...tickerPhones].map((p, i) => (
-                  <span key={i} className="flex items-center gap-2 text-[12.5px]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-lime" />
+                  <span key={i} className="flex items-center gap-2 text-small">
+                    <span className="h-1.5 w-1.5 rounded-full bg-accent-300" />
                     <span className="text-white/55">{p.brandFa}</span>
                     <span className="font-bold text-white">{p.name}</span>
-                    <span className="num font-black text-lime">{formatToman(p.price)}</span>
+                    <span className="num font-black text-accent-300">{formatToman(p.price)}</span>
                   </span>
                 ))}
               </div>
@@ -234,7 +233,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= REVIEWS ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:pt-16 sm:px-6">
         <SectionHeader
           eyebrow="بررسی تخصصی"
           title="جدیدترین بررسی‌های تخصصی"
@@ -249,7 +248,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= MARKET: USED PHONES + SIMCARDS ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:pt-16 sm:px-6">
         <SectionHeader
           eyebrow="بازار کاربران"
           title="خرید و فروش مستقیم بین کاربران"
@@ -260,15 +259,15 @@ export default function HomePage() {
           <div className="rounded-3xl border border-ink/[0.07] bg-white p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-violet-soft text-violet">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-accent-soft text-accent-600">
                   <Phone className="h-5 w-5" />
                 </span>
                 <div>
                   <h3 className="text-lg font-black">آگهی فروش گوشی</h3>
-                  <p className="text-[11.5px] text-ink/45">آخرین آگهی‌های ثبت‌شده کاربران</p>
+                  <p className="text-meta text-ink/45">آخرین آگهی‌های ثبت‌شده کاربران</p>
                 </div>
               </div>
-              <Link href="/used-phones" className="text-xs font-bold text-violet hover:text-ink">
+              <Link href="/used-phones" className="text-meta font-bold text-accent-600 hover:text-ink">
                 همه آگهی‌ها
               </Link>
             </div>
@@ -280,10 +279,10 @@ export default function HomePage() {
                   className="group flex items-center justify-between gap-3 py-3.5"
                 >
                   <div className="min-w-0">
-                    <p className="truncate text-[13.5px] font-bold text-ink transition-colors group-hover:text-violet">
+                    <p className="truncate text-body font-bold text-ink transition-colors group-hover:text-accent-600">
                       {u.title}
                     </p>
-                    <p className="mt-1 flex items-center gap-2 text-[11px] text-ink/45">
+                    <p className="mt-1 flex items-center gap-2 text-cap text-ink/45">
                       <span className={u.condition === "نو" ? "text-emerald-600" : "text-amber-600"}>{u.condition}</span>
                       <span className="h-1 w-1 rounded-full bg-ink/20" />
                       <MapPin className="h-3 w-3" />
@@ -292,13 +291,13 @@ export default function HomePage() {
                       {u.updated}
                     </p>
                   </div>
-                  <span className="num shrink-0 text-[13px] font-black text-violet">{formatToman(u.price!)}</span>
+                  <span className="num shrink-0 text-small font-black text-accent-600">{formatToman(u.price!)}</span>
                 </Link>
               ))}
             </div>
             <Link
               href="/used-phones"
-              className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-ink py-3 text-[13px] font-bold text-lime transition-colors hover:bg-ink-700"
+              className="mt-4 flex items-center justify-center gap-2 rounded-2xl bg-ink py-3 text-small font-bold text-accent-300 transition-colors hover:bg-ink-700"
             >
               <BadgePlus className="h-4 w-4" />
               درج رایگان آگهی فروش گوشی
@@ -309,15 +308,15 @@ export default function HomePage() {
           <div className="rounded-3xl border border-ink/[0.07] bg-white p-5 sm:p-6">
             <div className="mb-5 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-lime text-ink">
+                <span className="grid h-11 w-11 place-items-center rounded-2xl bg-brand text-white">
                   <ShieldCheck className="h-5 w-5" />
                 </span>
                 <div>
                   <h3 className="text-lg font-black">آگهی فروش سیم‌کارت</h3>
-                  <p className="text-[11.5px] text-ink/45">شماره‌های رند و معمولی دائمی و اعتباری</p>
+                  <p className="text-meta text-ink/45">شماره‌های رند و معمولی دائمی و اعتباری</p>
                 </div>
               </div>
-              <Link href="/simcards" className="text-xs font-bold text-violet hover:text-ink">
+              <Link href="/simcards" className="text-meta font-bold text-accent-600 hover:text-ink">
                 همه آگهی‌ها
               </Link>
             </div>
@@ -329,13 +328,13 @@ export default function HomePage() {
                   className="group flex items-center justify-between gap-3 py-3.5"
                 >
                   <div className="min-w-0">
-                    <p className="flex items-center gap-2 text-[14px] font-black text-ink transition-colors group-hover:text-violet">
+                    <p className="flex items-center gap-2 text-body font-black text-ink transition-colors group-hover:text-accent-600">
                       <span className="num" dir="ltr">
                         {s.prefix} {s.number}
                       </span>
                       {s.special && <CategoryPill tone="lime">رند</CategoryPill>}
                     </p>
-                    <p className="mt-1 flex items-center gap-2 text-[11px] text-ink/45">
+                    <p className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-cap text-ink/45">
                       <span>{s.operator}</span>
                       <span className="h-1 w-1 rounded-full bg-ink/20" />
                       <span>{s.status}</span>
@@ -346,7 +345,7 @@ export default function HomePage() {
                       {s.city}
                     </p>
                   </div>
-                  <span className="num shrink-0 text-[13px] font-black text-violet">
+                  <span className="num shrink-0 text-cap font-black text-accent-600 sm:text-small">
                     {s.price ? formatToman(s.price) : "توافقی"}
                   </span>
                 </Link>
@@ -354,7 +353,7 @@ export default function HomePage() {
             </div>
             <Link
               href="/simcards"
-              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-ink/10 py-3 text-[13px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-lime"
+              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-ink/10 py-3 text-small font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-accent-300"
             >
               <BadgePlus className="h-4 w-4" />
               درج رایگان آگهی فروش سیم‌کارت
@@ -364,7 +363,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= VIDEOS ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:pt-16 sm:px-6">
         <SectionHeader
           eyebrow="ویدئو"
           title="جدیدترین ویدئوها"
@@ -379,7 +378,7 @@ export default function HomePage() {
       </section>
 
       {/* ================= SHOPS ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:pt-16 sm:px-6">
         <SectionHeader
           eyebrow="فعالان موبایل"
           title="به‌روزترین فروشگاه‌های موبایل"
@@ -395,16 +394,16 @@ export default function HomePage() {
               className="card-hover group rounded-3xl border border-ink/[0.07] bg-white p-5"
             >
               <div className="flex items-start justify-between">
-                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-base font-black text-lime">
+                <span className="grid h-12 w-12 place-items-center rounded-2xl bg-ink text-base font-black text-accent-300">
                   {s.name.replace("فروشگاه ", "").slice(0, 1)}
                 </span>
-                <span className="flex items-center gap-1 rounded-full bg-ink/5 px-2.5 py-1 text-[11px] font-bold text-ink/70">
+                <span className="flex items-center gap-1 rounded-full bg-ink/5 px-2.5 py-1 text-cap font-bold text-ink/70">
                   <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                   <span className="num">{toFa(s.rating.toFixed(1))}</span>
                 </span>
               </div>
-              <h3 className="mt-4 text-[15px] font-extrabold text-ink transition-colors group-hover:text-violet">{s.name}</h3>
-              <p className="mt-1 flex items-center gap-1.5 text-[12px] text-ink/45">
+              <h3 className="mt-4 text-body-lg font-extrabold text-ink transition-colors group-hover:text-accent-600">{s.name}</h3>
+              <p className="mt-1 flex items-center gap-1.5 text-meta text-ink/45">
                 <MapPin className="h-3.5 w-3.5" />
                 {s.province}
                 <span className="h-1 w-1 rounded-full bg-ink/20" />
@@ -412,7 +411,7 @@ export default function HomePage() {
               </p>
               <div className="mt-4 flex flex-wrap gap-1.5">
                 {s.tags.slice(0, 2).map((t) => (
-                  <span key={t} className="rounded-full bg-paper px-2.5 py-1 text-[10.5px] font-semibold text-ink/60">
+                  <span key={t} className="rounded-full bg-paper px-2.5 py-1 text-cap font-semibold text-ink/60">
                     {t}
                   </span>
                 ))}
@@ -423,11 +422,11 @@ export default function HomePage() {
       </section>
 
       {/* ================= BRANDS + STATS ================= */}
-      <section className="mx-auto max-w-7xl px-4 pt-16 sm:px-6">
+      <section className="mx-auto max-w-7xl px-4 pt-12 sm:pt-16 sm:px-6">
         <div className="grid gap-5 lg:grid-cols-12">
           <div className="rounded-[2rem] border border-ink/[0.07] bg-white p-6 sm:p-8 lg:col-span-8">
             <div className="mb-5 flex items-center gap-2">
-              <Sparkles className="h-4 w-4 text-violet" />
+              <Sparkles className="h-4 w-4 text-accent-600" />
               <h3 className="text-lg font-black">برندهای محبوب بازار ایران</h3>
             </div>
             <div className="flex flex-wrap gap-2.5">
@@ -435,39 +434,39 @@ export default function HomePage() {
                 <Link
                   key={b.slug}
                   href={`/phones?brand=${b.slug}`}
-                  className="group inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-4 py-2.5 text-[13px] font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-lime"
+                  className="group inline-flex items-center gap-2 rounded-full border border-ink/10 bg-paper px-4 py-2.5 text-small font-bold text-ink transition-colors hover:border-ink hover:bg-ink hover:text-accent-300"
                 >
                   <span className="h-2 w-2 rounded-full" style={{ background: b.color }} />
                   {b.fa}
-                  <span className="text-[10px] font-medium text-ink/35 group-hover:text-lime/60">{b.en}</span>
+                  <span className="text-cap font-medium text-ink/35 group-hover:text-accent-300/60">{b.en}</span>
                 </Link>
               ))}
             </div>
             <div className="mt-8 grid grid-cols-2 gap-6 border-t border-ink/5 pt-6 sm:grid-cols-4">
               <div>
                 <p className="num text-2xl font-black sm:text-3xl">{toFa(phones.length)}</p>
-                <p className="mt-1 text-xs text-ink/50">محصول با مشخصات کامل</p>
+                <p className="mt-1 text-meta text-ink/50">محصول با مشخصات کامل</p>
               </div>
               <div>
                 <p className="num text-2xl font-black sm:text-3xl">{formatNumber(618)}</p>
-                <p className="mt-1 text-xs text-ink/50">قیمت فعال در بازار</p>
+                <p className="mt-1 text-meta text-ink/50">قیمت فعال در بازار</p>
               </div>
               <div>
                 <p className="num text-2xl font-black sm:text-3xl">{formatNumber(265)}</p>
-                <p className="mt-1 text-xs text-ink/50">فروشگاه عضو</p>
+                <p className="mt-1 text-meta text-ink/50">فروشگاه عضو</p>
               </div>
               <div>
                 <p className="num text-2xl font-black sm:text-3xl">{formatNumber(6046)}</p>
-                <p className="mt-1 text-xs text-ink/50">خبر منتشرشده</p>
+                <p className="mt-1 text-meta text-ink/50">خبر منتشرشده</p>
               </div>
             </div>
           </div>
 
-          <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-violet p-6 text-white sm:p-8 lg:col-span-4">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-lime/30 blur-2xl" />
+          <div className="relative flex flex-col justify-between overflow-hidden rounded-[2rem] bg-accent p-6 text-white sm:p-8 lg:col-span-4">
+            <div className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-accent/30 blur-2xl" />
             <div className="relative">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-bold">
-                <Flame className="h-3.5 w-3.5 text-lime" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1 text-cap font-bold">
+                <Flame className="h-3.5 w-3.5 text-accent-300" />
                 پیشنهاد ویژه
               </span>
               <h3 className="mt-4 text-balance text-2xl font-black leading-[1.6]">
@@ -480,14 +479,14 @@ export default function HomePage() {
             <div className="relative mt-6 flex flex-wrap gap-2.5">
               <Link
                 href="/used-phones"
-                className="inline-flex items-center gap-2 rounded-full bg-lime px-5 py-3 text-[13px] font-black text-ink transition-transform hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-small font-black text-brand transition-transform hover:-translate-y-0.5"
               >
                 ثبت آگهی فروش
                 <ArrowLeft className="h-4 w-4" />
               </Link>
               <Link
                 href="/simcards"
-                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-[13px] font-bold text-white transition-colors hover:border-lime hover:text-lime"
+                className="inline-flex items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-small font-bold text-white transition-colors hover:border-accent-300 hover:text-accent-300"
               >
                 سیم‌کارت‌ها
               </Link>

@@ -1,13 +1,13 @@
 # مرجع موبایل ایران — نسخه بازطراحی‌شده با Next.js
 
-بازطراحی کامل و مدرن فرانت‌اند سایت [mobile.ir](https://www.mobile.ir/) با **Next.js 15 (App Router)**، **React 19**، **TypeScript** و **Tailwind CSS**. طراحی از صفر، کاملاً راست‌به‌چپ (RTL)، واکنش‌گرا (Mobile-First) و آماده اجرا روی **Docker** است.
+بازطراحی کامل و مدرن فرانت‌اند سایت [mobile.ir](https://www.mobile.ir/) با **Next.js 16 (App Router)**، **React 19**، **TypeScript 6** و **Tailwind CSS 4**. طراحی از صفر، کاملاً راست‌به‌چپ (RTL)، واکنش‌گرا (Mobile-First) و آماده اجرا روی **Docker** است.
 
 > این پروژه یک بازطراحی مستقل و آموزشی است؛ داده‌های متنی و تصاویر نمونه از صفحات عمومی سایت اصلی برداشت شده‌اند و هیچ ارتباط رسمی با mobile.ir ندارد.
 
-![Next.js](https://img.shields.io/badge/Next.js-15.1-000000?logo=nextdotjs&logoColor=white)
-![React](https://img.shields.io/badge/React-19-149ECA?logo=react&logoColor=white)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-16.5-000000?logo=nextdotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-19.3-149ECA?logo=react&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.3-06B6D4?logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
 
 ---
@@ -56,16 +56,17 @@
 | --- | --- | --- |
 | ![موبایل — گوشی‌ها](screenshots/phones-mobile.png) | ![موبایل — بررسی‌ها](screenshots/reviews-mobile.png) | ![موبایل — مقایسه](screenshots/compare-mobile.png) |
 
-اسکرین‌شات کامل صفحه اصلی (دسکتاپ): [`screenshots/home-full.png`](screenshots/home-full.png)
+اسکرین‌شات کامل صفحه اصلی: [`screenshots/home-full.png`](screenshots/home-full.png) (دسکتاپ) و [`screenshots/home-mobile-full.png`](screenshots/home-mobile-full.png) (موبایل)
 
 ---
 
 ## چه چیزی ساخته شده است؟
 
-- **طراحی از صفر و مدرن**: پالت رنگی تیره/روشن با رنگ اصلی لیمویی (`#C9F73A`)، بنفش (`#6D5BF7`) و پس‌زمینه کاغذی (`#F4F3EE`)؛ کارت‌های گرد، شیشه‌ای (Glassmorphism) در هدر و نوار پایین موبایل، تایپوگرافی درشت فارسی و گریدهای تحریریه‌ای.
+- **هویت بصری آبی mobile.ir**: پالت رنگی بر پایه آبی سرمه‌ای لوگوی اصلی (`#0F3370`) و آبی روشن (`#1B72E8`) همراه با پس‌زمینه آبی‌خاکستری روشن (`#F1F5FB`) و متن سرمه‌ای تیره (`#0B1426`). لوگوی اصلی سایت در هدر و فوتر استفاده شده است.
+- **تایپوگرافی سیال (Fluid Typography)**: اندازه فونت‌ها با `clamp()` تعریف شده‌اند و از موبایل ۳۲۰px تا مانیتورهای بزرگ به‌صورت پیوسته بزرگ می‌شوند؛ هیچ متن قابل‌خواندنی کوچک‌تر از ۱۲px نیست.
 - **فونت فارسی Vazirmatn** به‌صورت محلی (بدون وابستگی به CDN) با ۶ وزن.
 - **کاملاً RTL** با `lang="fa"` و `dir="rtl"` و اعداد فارسی در سراسر رابط.
-- **ریسپانسیو کامل**: از موبایل ۳۶۰px تا مانیتورهای بزرگ؛ هدر چسبان با منوی کشویی، نوار ناوبری پایین (Mobile Dock) و کارت‌هایی که روی موبایل به‌صورت تک‌ستونی/دو‌ستونی می‌شوند.
+- **ریسپانسیو کامل و آزموده‌شده**: در عرض‌های ۳۲۰، ۳۶۰، ۳۹۰، ۷۶۸، ۱۰۲۴ و 1440 پیکسل هیچ سرریز افقی وجود ندارد. هدر چسبان با منوی کشویی، نوار ناوبری پایین (Mobile Dock) با پشتیبانی از `safe-area`، جدول مقایسه دو‌ستونی در موبایل و چیدمان‌های تک‌ستونی/دو‌ستونی متناسب.
 - **همه صفحات اصلی سایت** به‌صورت استاتیک تولید می‌شوند (۹۷ صفحه) و بدون بک‌اند کار می‌کنند.
 - **جستجوی زنده** در هدر (گوشی‌ها و اخبار) + فیلترها و مرتب‌سازی سمت کلاینت در صفحات اخبار، گوشی‌ها، قیمت‌ها، آگهی‌ها، سیم‌کارت‌ها و فروشگاه‌ها.
 - **ابزار مقایسه دو گوشی** با هایلایت تفاوت مشخصات.
@@ -93,7 +94,7 @@
 | `/simcards/[id]` | جزئیات سیم‌کارت | اطلاعات خط، تماس فروشنده، آگهی‌های مشابه |
 | `/shops` | فهرست فروشگاه‌ها | فیلتر استان، جستجو |
 | `/shops/[slug]` | پروفایل فروشگاه | آدرس، ساعات کاری، گوشی‌های موجود در فروشگاه |
-| `/compare` | مقایسه گوشی‌ها | انتخاب دو محصول، جدول مقایسه، پشتیبانی از `?add=slug` |
+| `/compare` | مقایسه گوشی‌ها | انتخاب دو محصول، جدول مقایسه (دو‌ستونی در موبایل)، پشتیبانی از `?add=slug` |
 | `not-found` | صفحه ۴۰۴ | طراحی اختصاصی |
 
 ---
@@ -102,9 +103,9 @@
 
 | بخش | ابزار |
 | --- | --- |
-| فریم‌ورک | Next.js 15.1 (App Router، `output: "standalone"`) |
-| UI | React 19، Tailwind CSS 3.4، Lucide Icons |
-| زبان | TypeScript 5.7 (strict) |
+| فریم‌ورک | Next.js 16.5 (App Router، Turbopack، `output: "standalone"`) |
+| UI | React 19.3، Tailwind CSS 4.3، Lucide Icons 1.x |
+| زبان | TypeScript 6.0 (strict)، ESLint 9 (Flat Config) |
 | فونت | Vazirmatn (محلی در `public/fonts`) |
 | کانتینر | Docker (multi-stage، `node:22-alpine`) |
 | داده | فایل‌های TypeScript استاتیک در `src/lib/data` |
@@ -114,7 +115,7 @@
 ## اجرای پروژه
 
 ### پیش‌نیاز
-- Node.js 18.18 یا بالاتر (توصیه: 22)
+- Node.js 20.9 یا بالاتر (توصیه: 22)
 - npm
 
 ### اجرای محلی (توسعه)
@@ -133,10 +134,11 @@ npm run build
 npm run start
 ```
 
-### بررسی نوع‌ها
+### بررسی نوع‌ها و لینت
 
 ```bash
 npm run typecheck
+npm run lint
 ```
 
 ---
@@ -168,12 +170,13 @@ docker rm -f marja-mobile       # حذف کانتینر
 
 **مشخصات ایمیج:** چندمرحله‌ای (deps → builder → runner)، بر پایه `node:22-alpine`، خروجی `standalone` نکست، اجرا با کاربر غیرroot (`nextjs`) و پورت `3000`.
 
-### تست‌های انجام‌شده روی کانتینر
+### تست‌های انجام‌شده
 
-- ساخت ایمیج با `docker build` بدون خطا.
-- اجرای کانتینر و پاسخ `200 OK` برای تمام مسیرهای اصلی: `/`، `/news`، `/news/introducing-xiaomi-18`، `/phones`، `/phones/xiaomi-18`، `/prices`، `/reviews`، `/reviews/vivo-x300-pro`، `/videos`، `/videos/xiaomi-17-pro-max-hands-on`، `/used-phones`، `/used-phones/320681`، `/simcards`، `/simcards/480863`، `/shops`، `/shops/alzahra`، `/compare`.
-- بررسی نبود سرریز افقی (horizontal overflow) در عرض ۳۹۰px و ۱۴۴۰px برای همه مسیرها.
-- بررسی تعامل‌ها با مرورگر واقعی: جستجوی هدر، فیلتر دسته‌بندی اخبار، فیلتر برند گوشی‌ها، فیلتر برند قیمت‌ها، فیلتر آگهی‌ها، فیلتر سیم‌کارت‌های رند، فیلتر استان فروشگاه‌ها، تغییر انتخاب در مقایسه و منوی کشویی موبایل.
+- `npm run typecheck` و `npm run lint` بدون خطا.
+- `npm run build` با موفقیت (۹۷ صفحه استاتیک).
+- ساخت ایمیج با `docker build` و اجرای کانتینر؛ پاسخ `200 OK` برای تمام مسیرهای اصلی، تصاویر، فونت‌ها و فاوآیکون و `404` برای مسیر نامعتبر.
+- بررسی خودکار با مرورگر واقعی (Chrome + Playwright) روی ۱۷ مسیر × ۶ عرض (۳۲۰، ۳۶۰، ۳۹۰، ۷۶۸، ۱۰۲۴، ۱۴۴۰): **۱۰۲ ترکیب صفحه/عرض** بدون سرریز افقی، بدون متن کوچک‌تر از ۱۲px، بدون خطای کنسول و بدون منبع ۴۰۴.
+- بررسی تعامل‌ها: جستجوی هدر، فیلتر دسته‌بندی اخبار، فیلتر برند گوشی‌ها، فیلتر برند قیمت‌ها، فیلتر آگهی‌ها، فیلتر سیم‌کارت‌های رند، فیلتر استان فروشگاه‌ها، تغییر انتخاب در مقایسه، منوی کشویی موبایل و صفحه ۴۰۴.
 
 ---
 
@@ -188,14 +191,14 @@ marja-mobile/
 │  │  ├─ news/                # تامبنیل اخبار
 │  │  ├─ phones/              # تصاویر گوشی‌ها، تبلت و ساعت
 │  │  ├─ reviews/             # تصاویر بررسی‌ها
-│  │  └─ videos/              # کاور ویدئوها
-│  └─ logo.png
+│  │  ├─ videos/              # کاور ویدئوها
+│  │  └─ logo.png
 ├─ screenshots/               # اسکرین‌شات‌های پروژه (دسکتاپ و موبایل)
 ├─ src/
 │  ├─ app/
 │  │  ├─ layout.tsx           # چیدمان RTL، هدر، فوتر، داک موبایل، متادیتا
 │  │  ├─ page.tsx             # صفحه اصلی
-│  │  ├─ globals.css          # فونت‌ها، متغیرها و ابزارهای استایل
+│  │  ├─ globals.css          # فونت‌ها، توکن‌های رنگ/تایپوگرافی (Tailwind v4 @theme) و ابزارها
 │  │  ├─ icon.svg             # فاوآیکون
 │  │  ├─ not-found.tsx        # صفحه ۴۰۴
 │  │  ├─ news/…               # فهرست و جزئیات اخبار
@@ -219,7 +222,7 @@ marja-mobile/
 ├─ docker-compose.yml
 ├─ .dockerignore
 ├─ next.config.ts
-├─ tailwind.config.ts
+├─ eslint.config.mjs
 ├─ postcss.config.mjs
 ├─ tsconfig.json
 └─ package.json
@@ -230,7 +233,7 @@ marja-mobile/
 ## دارایی‌ها و منابع
 
 - **تصاویر محصولات، اخبار، بررسی‌ها و ویدئوها** از دامنه `s.mobile.ir` (کش تصاویر سایت اصلی) دانلود و در `public/images` قرار گرفته‌اند.
-- **لوگوی اصلی** در `public/images/logo.png` نگهداری شده و لوگوی هدر به‌صورت برداری و بازطراحی‌شده با آیکون است.
+- **لوگوی اصلی** در `public/images/logo.png` نگهداری شده و در هدر، فوتر و فاوآیکون (بازطراحی برداری) استفاده می‌شود.
 - **فونت Vazirmatn** نسخه ۳۳ از مخزن رسمی (rastikerdar/vazirmatn) دانلود شده است.
 - **متن‌ها و قیمت‌ها** نمونه‌هایی از صفحات عمومی mobile.ir در تاریخ آذر ۱۴۰۵ هستند و در فایل‌های `src/lib/data` به‌صورت ساخت‌یافته نگهداری می‌شوند.
 

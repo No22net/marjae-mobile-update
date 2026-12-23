@@ -29,8 +29,8 @@ export function NewsExplorer({ articles, categories }: { articles: NewsArticle[]
               type="button"
               onClick={() => setCat(c)}
               className={cn(
-                "shrink-0 rounded-full px-4 py-2.5 text-[13px] font-bold transition-colors",
-                cat === c ? "bg-ink text-lime" : "border border-ink/10 bg-white text-ink/65 hover:border-ink hover:text-ink"
+                "shrink-0 rounded-full px-4 py-2.5 text-small font-bold transition-colors",
+                cat === c ? "bg-ink text-accent-300" : "border border-ink/10 bg-white text-ink/65 hover:border-ink hover:text-ink"
               )}
             >
               {c}
@@ -44,7 +44,7 @@ export function NewsExplorer({ articles, categories }: { articles: NewsArticle[]
             onChange={(e) => setQ(e.target.value)}
             placeholder="جستجو در اخبار…"
             aria-label="جستجو در اخبار"
-            className="h-11 w-full rounded-full border border-ink/10 bg-white pr-10 pl-9 text-[13px] outline-none transition-colors focus:border-ink"
+            className="h-11 w-full rounded-full border border-ink/10 bg-white pr-10 pl-9 text-small outline-none transition-colors focus:border-ink"
           />
           {q && (
             <button
@@ -59,7 +59,7 @@ export function NewsExplorer({ articles, categories }: { articles: NewsArticle[]
         </div>
       </div>
 
-      <p className="mb-5 text-xs text-ink/45">
+      <p className="mb-5 text-meta text-ink/45">
         نمایش <span className="num font-bold text-ink">{toFa(filtered.length)}</span> خبر
       </p>
 
@@ -79,7 +79,7 @@ export function NewsExplorer({ articles, categories }: { articles: NewsArticle[]
               setCat("همه");
               setQ("");
             }}
-            className="mt-5 rounded-full bg-ink px-5 py-2.5 text-[13px] font-bold text-lime"
+            className="mt-5 rounded-full bg-ink px-5 py-2.5 text-small font-bold text-accent-300"
           >
             نمایش همه اخبار
           </button>

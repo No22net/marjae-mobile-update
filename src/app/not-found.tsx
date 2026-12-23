@@ -7,7 +7,7 @@ export default function NotFound() {
       <div className="relative">
         <p className="num text-[120px] font-black leading-none text-ink/10 sm:text-[180px]">۴۰۴</p>
         <span className="absolute inset-0 grid place-items-center">
-          <Search className="h-14 w-14 text-violet" />
+          <Search className="h-14 w-14 text-accent-600" />
         </span>
       </div>
       <h1 className="mt-4 text-balance text-3xl font-black leading-snug">این صفحه پیدا نشد</h1>
@@ -17,7 +17,7 @@ export default function NotFound() {
       <div className="mt-8 flex flex-wrap justify-center gap-3">
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-black text-lime transition-transform hover:-translate-y-0.5"
+          className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-black text-accent-300 transition-transform hover:-translate-y-0.5"
         >
           <Home className="h-4 w-4" />
           صفحه اصلی

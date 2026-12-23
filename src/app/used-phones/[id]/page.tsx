@@ -39,7 +39,7 @@ export default async function UsedPhoneDetailPage({ params }: Params) {
 
       <div className="grid gap-8 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-gradient-to-br from-violet-soft via-paper to-paper">
+          <div className="relative aspect-[16/10] overflow-hidden rounded-[2rem] bg-linear-to-br from-accent-soft via-paper to-paper">
             {ad.image ? (
               <Image src={ad.image} alt={ad.title} fill priority sizes="(max-width: 1024px) 100vw, 58vw" className="object-contain p-10" />
             ) : (
@@ -67,45 +67,45 @@ export default async function UsedPhoneDetailPage({ params }: Params) {
                 { label: "فروشنده", value: ad.seller },
               ].map((r) => (
                 <div key={r.label} className="flex items-center justify-between rounded-2xl bg-paper px-4 py-3">
-                  <span className="text-[12px] text-ink/45">{r.label}</span>
-                  <span className="text-[12.5px] font-bold">{r.value}</span>
+                  <span className="text-meta text-ink/45">{r.label}</span>
+                  <span className="text-small font-bold">{r.value}</span>
                 </div>
               ))}
             </div>
 
             {ad.note && (
               <div className="mt-5">
-                <p className="mb-2 text-xs font-bold text-ink/45">توضیحات فروشنده</p>
-                <p className="rounded-2xl bg-paper p-4 text-[13.5px] leading-8 text-ink/75">{ad.note}</p>
+                <p className="mb-2 text-meta font-bold text-ink/45">توضیحات فروشنده</p>
+                <p className="rounded-2xl bg-paper p-4 text-body leading-8 text-ink/75">{ad.note}</p>
               </div>
             )}
           </div>
         </div>
 
         <aside className="lg:col-span-5">
-          <div className="sticky top-28 space-y-4">
+          <div className="lg:sticky lg:top-28 space-y-4">
             <div className="rounded-3xl bg-ink p-6 text-white">
-              <p className="text-xs text-white/45">قیمت فروشنده</p>
-              <p className="num mt-2 text-2xl font-black text-lime sm:text-3xl">
+              <p className="text-meta text-white/45">قیمت فروشنده</p>
+              <p className="num mt-2 text-2xl font-black text-accent-300 sm:text-3xl">
                 {ad.price ? formatToman(ad.price) : "توافقی"}
               </p>
-              <div className="mt-5 space-y-3 border-t border-white/10 pt-5 text-[12.5px] text-white/70">
+              <div className="mt-5 space-y-3 border-t border-white/10 pt-5 text-small text-white/70">
                 <p className="flex items-center gap-2">
-                  <MapPin className="h-4 w-4 text-lime" />
+                  <MapPin className="h-4 w-4 text-accent-300" />
                   {ad.city}
                 </p>
                 <p className="flex items-center gap-2">
-                  <User className="h-4 w-4 text-lime" />
+                  <User className="h-4 w-4 text-accent-300" />
                   فروشنده: {ad.seller}
                 </p>
                 <p className="flex items-center gap-2">
-                  <CalendarDays className="h-4 w-4 text-lime" />
+                  <CalendarDays className="h-4 w-4 text-accent-300" />
                   آخرین به‌روزرسانی: {ad.updated}
                 </p>
               </div>
               <button
                 type="button"
-                className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-lime py-3.5 text-sm font-black text-ink transition-transform hover:-translate-y-0.5"
+                className="mt-6 flex w-full items-center justify-center gap-2 rounded-2xl bg-accent py-3.5 text-sm font-black text-white transition-transform hover:-translate-y-0.5"
               >
                 <Phone className="h-4 w-4" />
                 تماس با فروشنده
@@ -113,7 +113,7 @@ export default async function UsedPhoneDetailPage({ params }: Params) {
               {ad.specsSlug && (
                 <Link
                   href={`/phones/${ad.specsSlug}`}
-                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 py-3.5 text-[13px] font-bold text-white transition-colors hover:border-lime hover:text-lime"
+                  className="mt-3 flex w-full items-center justify-center gap-2 rounded-2xl border border-white/15 py-3.5 text-small font-bold text-white transition-colors hover:border-accent-300 hover:text-accent-300"
                 >
                   <Smartphone className="h-4 w-4" />
                   مشخصات کامل این گوشی
@@ -121,7 +121,7 @@ export default async function UsedPhoneDetailPage({ params }: Params) {
               )}
             </div>
 
-            <div className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-[12px] leading-7 text-amber-900">
+            <div className="rounded-3xl border border-amber-200 bg-amber-50 p-5 text-meta leading-7 text-amber-900">
               <p className="mb-1.5 flex items-center gap-2 font-black">
                 <ShieldCheck className="h-4 w-4" />
                 نکات ایمنی معامله
@@ -138,12 +138,12 @@ export default async function UsedPhoneDetailPage({ params }: Params) {
                 className="flex items-center justify-between rounded-3xl border border-ink/[0.07] bg-white p-5 transition-colors hover:border-ink"
               >
                 <span className="flex items-center gap-3">
-                  <span className="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-lime">
+                  <span className="grid h-10 w-10 place-items-center rounded-2xl bg-ink text-accent-300">
                     <Store className="h-4 w-4" />
                   </span>
                   <span>
-                    <span className="block text-[13px] font-extrabold">{ad.seller}</span>
-                    <span className="block text-[11px] text-ink/45">مشاهده فروشگاه در فهرست فعالان موبایل</span>
+                    <span className="block text-small font-extrabold">{ad.seller}</span>
+                    <span className="block text-cap text-ink/45">مشاهده فروشگاه در فهرست فعالان موبایل</span>
                   </span>
                 </span>
                 <ArrowLeft className="h-4 w-4 text-ink/30" />
@@ -153,10 +153,10 @@ export default async function UsedPhoneDetailPage({ params }: Params) {
         </aside>
       </div>
 
-      <section className="mt-16">
+      <section className="mt-12 sm:mt-16">
         <div className="mb-6 flex items-center justify-between">
           <h2 className="text-xl font-black sm:text-2xl">آگهی‌های مشابه</h2>
-          <Link href="/used-phones" className="text-xs font-bold text-violet hover:text-ink">
+          <Link href="/used-phones" className="text-meta font-bold text-accent-600 hover:text-ink">
             همه آگهی‌ها
           </Link>
         </div>
@@ -169,10 +169,10 @@ export default async function UsedPhoneDetailPage({ params }: Params) {
             >
               <div className="flex items-center gap-2">
                 <CategoryPill tone={u.condition === "نو" ? "lime" : "violet"}>{u.condition}</CategoryPill>
-                <span className="text-[11px] text-ink/45">{u.city}</span>
+                <span className="text-cap text-ink/45">{u.city}</span>
               </div>
-              <p className="mt-3 text-[14px] font-extrabold transition-colors group-hover:text-violet">{u.title}</p>
-              <p className="num mt-2 text-[13px] font-black text-violet">{u.price ? formatToman(u.price) : "توافقی"}</p>
+              <p className="mt-3 text-body font-extrabold transition-colors group-hover:text-accent-600">{u.title}</p>
+              <p className="num mt-2 text-small font-black text-accent-600">{u.price ? formatToman(u.price) : "توافقی"}</p>
             </Link>
           ))}
         </div>

@@ -46,26 +46,26 @@ export function CompareTool({ phones }: { phones: Phone[] }) {
 
   return (
     <div>
-      <div className="grid gap-4 lg:grid-cols-2">
+      <div className="grid gap-4 md:grid-cols-2">
         {[left, right].map((p, idx) => (
           <div key={idx} className="overflow-hidden rounded-3xl border border-ink/[0.07] bg-white">
-            <div className="relative aspect-[16/9] bg-gradient-to-br from-violet-soft via-paper to-paper">
+            <div className="relative aspect-[16/9] bg-linear-to-br from-accent-soft via-paper to-paper">
               <Image src={p.image} alt={p.name} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-contain p-6" />
               {p.badge && (
-                <span className="absolute right-4 top-4 rounded-full bg-ink px-3 py-1 text-[10.5px] font-bold text-lime">
+                <span className="absolute right-4 top-4 rounded-full bg-ink px-3 py-1 text-cap font-bold text-accent-300">
                   {p.badge}
                 </span>
               )}
             </div>
             <div className="p-5">
-              <label className="mb-2 block text-[11px] font-bold text-ink/45">
+              <label className="mb-2 block text-cap font-bold text-ink/45">
                 {idx === 0 ? "گوشی اول" : "گوشی دوم"}
               </label>
               <select
                 value={p.slug}
                 onChange={(e) => (idx === 0 ? setLeftSlug(e.target.value) : setRightSlug(e.target.value))}
                 aria-label={idx === 0 ? "انتخاب گوشی اول" : "انتخاب گوشی دوم"}
-                className="h-12 w-full rounded-2xl border border-ink/10 bg-paper px-4 text-[13px] font-bold outline-none focus:border-ink focus:bg-white"
+                className="h-12 w-full rounded-2xl border border-ink/10 bg-paper px-4 text-small font-bold outline-none focus:border-ink focus:bg-white"
               >
                 {phones.map((x) => (
                   <option key={x.slug} value={x.slug} disabled={x.slug === (idx === 0 ? rightSlug : leftSlug)}>
@@ -76,13 +76,13 @@ export function CompareTool({ phones }: { phones: Phone[] }) {
               <div className="mt-4 flex items-center justify-between gap-3">
                 <div>
                   <p className="text-lg font-black leading-8">{p.faName}</p>
-                  <p className="text-[11.5px] text-ink/45" dir="ltr">
+                  <p className="text-meta text-ink/45" dir="ltr">
                     {p.name}
                   </p>
                 </div>
                 <Link
                   href={`/phones/${p.slug}`}
-                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-lime transition-colors hover:bg-violet hover:text-white"
+                  className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-ink text-accent-300 transition-colors hover:bg-accent hover:text-white"
                   aria-label={`مشخصات ${p.faName}`}
                 >
                   <ArrowLeft className="h-4 w-4" />
@@ -94,8 +94,8 @@ export function CompareTool({ phones }: { phones: Phone[] }) {
       </div>
 
       <div className="mt-6 overflow-hidden rounded-3xl border border-ink/[0.07] bg-white">
-        <div className="grid grid-cols-[1fr_1.2fr_1.2fr] items-center gap-3 bg-ink px-4 py-4 text-[11.5px] font-bold text-white sm:px-6">
-          <span className="flex items-center gap-1.5 text-lime">
+        <div className="grid grid-cols-2 items-center gap-x-3 gap-y-2 bg-ink px-3 py-3.5 text-meta font-bold text-white sm:grid-cols-[1fr_1.2fr_1.2fr] sm:gap-3 sm:px-6 sm:py-4">
+          <span className="col-span-2 flex items-center gap-1.5 text-accent-300 sm:col-span-1">
             <ArrowLeftRight className="h-4 w-4" />
             مقایسه مشخصات
           </span>
@@ -108,22 +108,22 @@ export function CompareTool({ phones }: { phones: Phone[] }) {
             const b = r.get(right);
             const diff = a !== b;
             return (
-              <div key={r.label} className="grid grid-cols-[1fr_1.2fr_1.2fr] items-start gap-3 px-4 py-4 sm:px-6">
-                <span className="text-[11.5px] font-semibold text-ink/45">{r.label}</span>
+              <div key={r.label} className="grid grid-cols-2 items-start gap-x-3 gap-y-2 px-3 py-3.5 sm:grid-cols-[1fr_1.2fr_1.2fr] sm:gap-3 sm:px-6 sm:py-4">
+                <span className="col-span-2 border-b border-ink/5 pb-1.5 text-meta font-semibold text-ink/45 sm:col-span-1 sm:border-0 sm:pb-0">{r.label}</span>
                 <span
-                  className={`flex items-start justify-center gap-1.5 text-center text-[12px] font-bold leading-6 ${
+                  className={`flex items-start justify-center gap-1.5 text-center text-meta font-bold leading-6 ${
                     diff ? "text-ink" : "text-ink/55"
                   }`}
                 >
-                  {diff ? <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-violet" /> : <X className="mt-1 h-3.5 w-3.5 shrink-0 text-ink/25" />}
+                  {diff ? <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-accent-600" /> : <X className="mt-1 h-3.5 w-3.5 shrink-0 text-ink/25" />}
                   <span dir="auto">{a}</span>
                 </span>
                 <span
-                  className={`flex items-start justify-center gap-1.5 text-center text-[12px] font-bold leading-6 ${
+                  className={`flex items-start justify-center gap-1.5 text-center text-meta font-bold leading-6 ${
                     diff ? "text-ink" : "text-ink/55"
                   }`}
                 >
-                  {diff ? <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-violet" /> : <X className="mt-1 h-3.5 w-3.5 shrink-0 text-ink/25" />}
+                  {diff ? <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-accent-600" /> : <X className="mt-1 h-3.5 w-3.5 shrink-0 text-ink/25" />}
                   <span dir="auto">{b}</span>
                 </span>
               </div>
@@ -137,13 +137,13 @@ export function CompareTool({ phones }: { phones: Phone[] }) {
           <Link
             key={p.slug}
             href={`/phones/${p.slug}`}
-            className="flex items-center justify-between gap-3 rounded-3xl bg-lime p-5 transition-transform hover:-translate-y-0.5"
+            className="flex items-center justify-between gap-3 rounded-3xl border border-brand-100 bg-accent-soft p-5 transition-colors hover:border-accent-300"
           >
             <span>
-              <span className="block text-[11px] font-bold text-ink/55">قیمت و فروشندگان</span>
-              <span className="block text-[15px] font-black">{p.faName}</span>
+              <span className="block text-cap font-bold text-ink/55">قیمت و فروشندگان</span>
+              <span className="block text-body-lg font-black">{p.faName}</span>
             </span>
-            <span className="num text-[13px] font-black">{formatToman(p.price)}</span>
+            <span className="num text-small font-black">{formatToman(p.price)}</span>
           </Link>
         ))}
       </div>

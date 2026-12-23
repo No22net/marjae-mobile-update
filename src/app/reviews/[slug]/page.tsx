@@ -39,10 +39,10 @@ export default async function ReviewDetailPage({ params }: Params) {
 
       <div className="relative overflow-hidden rounded-[2rem] bg-ink p-5 text-white sm:p-8 lg:p-10">
         <div className="pointer-events-none absolute inset-0 grid-pattern opacity-60" />
-        <div className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-violet/35 blur-3xl" />
+        <div className="pointer-events-none absolute -left-24 top-0 h-80 w-80 rounded-full bg-accent/35 blur-3xl" />
         <div className="relative grid gap-8 lg:grid-cols-12 lg:items-center">
           <div className="relative mx-auto w-full max-w-md lg:col-span-5">
-            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-gradient-to-br from-white via-paper to-violet-soft">
+            <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-linear-to-br from-white via-paper to-accent-soft">
               <Image
                 src={review.image}
                 alt={review.title}
@@ -56,9 +56,9 @@ export default async function ReviewDetailPage({ params }: Params) {
           <div className="lg:col-span-7">
             <div className="mb-4 flex flex-wrap items-center gap-2">
               <CategoryPill tone="lime">بررسی تخصصی</CategoryPill>
-              <span className="rounded-full bg-white/10 px-3 py-1 text-[11px] text-white/70">{review.brandFa}</span>
+              <span className="rounded-full bg-white/10 px-3 py-1 text-cap text-white/70">{review.brandFa}</span>
             </div>
-            <h1 className="text-balance text-[24px] font-black leading-[1.6] sm:text-[34px] sm:leading-[1.55]">
+            <h1 className="text-balance text-[clamp(1.4rem,1.05rem+1.6vw,2.125rem)] font-black leading-[1.7] sm:leading-[1.55]">
               {review.title}
             </h1>
             <p className="mt-4 text-sm leading-8 text-white/60">{review.excerpt}</p>
@@ -66,12 +66,12 @@ export default async function ReviewDetailPage({ params }: Params) {
               <div className="flex items-center gap-3">
                 <ScoreRing score={review.score} />
                 <div>
-                  <p className="text-[11px] text-white/45">امتیاز نهایی از ۱۰</p>
-                  <p className="text-sm font-bold text-lime">توصیه می‌شود</p>
+                  <p className="text-cap text-white/45">امتیاز نهایی از ۱۰</p>
+                  <p className="text-sm font-bold text-accent-300">توصیه می‌شود</p>
                 </div>
               </div>
               <span className="hidden h-10 w-px bg-white/10 sm:block" />
-              <div className="flex flex-col gap-1 text-[12px] text-white/55">
+              <div className="flex flex-col gap-1 text-meta text-white/55">
                 <span className="inline-flex items-center gap-1.5">
                   <User className="h-3.5 w-3.5" />
                   {review.author}
@@ -88,7 +88,7 @@ export default async function ReviewDetailPage({ params }: Params) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         <article className="lg:col-span-8">
-          <div className="space-y-5 text-[15px] leading-[2.1] text-ink/80">
+          <div className="space-y-5 text-body-lg leading-[2.1] text-ink/80">
             {review.body.map((p, i) => (
               <p key={i}>{p}</p>
             ))}
@@ -104,7 +104,7 @@ export default async function ReviewDetailPage({ params }: Params) {
               </h2>
               <ul className="space-y-2.5">
                 {review.pros.map((p) => (
-                  <li key={p} className="flex items-start gap-2 text-[13px] leading-6 text-ink/75">
+                  <li key={p} className="flex items-start gap-2 text-small leading-6 text-ink/75">
                     <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-emerald-600" />
                     {p}
                   </li>
@@ -120,7 +120,7 @@ export default async function ReviewDetailPage({ params }: Params) {
               </h2>
               <ul className="space-y-2.5">
                 {review.cons.map((c) => (
-                  <li key={c} className="flex items-start gap-2 text-[13px] leading-6 text-ink/75">
+                  <li key={c} className="flex items-start gap-2 text-small leading-6 text-ink/75">
                     <X className="mt-1 h-3.5 w-3.5 shrink-0 text-rose-500" />
                     {c}
                   </li>
@@ -133,18 +133,18 @@ export default async function ReviewDetailPage({ params }: Params) {
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <p className="text-base font-black">می‌خواهید قیمت {review.product} را ببینید؟</p>
-                <p className="mt-1 text-xs text-white/55">قیمت فروشگاه‌های معتبر و مشخصات کامل محصول</p>
+                <p className="mt-1 text-meta text-white/55">قیمت فروشگاه‌های معتبر و مشخصات کامل محصول</p>
               </div>
               <div className="flex gap-2">
                 <Link
                   href="/prices"
-                  className="rounded-full bg-lime px-5 py-2.5 text-[12.5px] font-black text-ink"
+                  className="rounded-full bg-accent px-5 py-2.5 text-small font-black text-white"
                 >
                   جدول قیمت‌ها
                 </Link>
                 <Link
                   href="/phones"
-                  className="rounded-full border border-white/20 px-5 py-2.5 text-[12.5px] font-bold text-white hover:border-lime hover:text-lime"
+                  className="rounded-full border border-white/20 px-5 py-2.5 text-small font-bold text-white hover:border-accent-300 hover:text-accent-300"
                 >
                   مشخصات محصولات
                 </Link>
@@ -154,20 +154,20 @@ export default async function ReviewDetailPage({ params }: Params) {
         </article>
 
         <aside className="lg:col-span-4">
-          <div className="sticky top-28 rounded-3xl border border-ink/[0.07] bg-white p-5">
+          <div className="lg:sticky lg:top-28 rounded-3xl border border-ink/[0.07] bg-white p-5">
             <h2 className="mb-4 flex items-center gap-2 text-sm font-black">
-              <span className="h-4 w-1 rounded-full bg-lime" />
+              <span className="h-4 w-1 rounded-full bg-brand" />
               بررسی‌های دیگر
             </h2>
             <div className="space-y-4">
               {related.map((r) => (
                 <Link key={r.slug} href={`/reviews/${r.slug}`} className="group flex gap-3">
-                  <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-violet-soft">
+                  <span className="grid h-16 w-16 shrink-0 place-items-center overflow-hidden rounded-xl bg-accent-soft">
                     <Image src={r.image} alt={r.title} width={64} height={64} className="h-full w-full object-contain p-1" />
                   </span>
                   <span className="min-w-0">
-                    <span className="num block text-[11px] font-bold text-violet">امتیاز {toFa(r.score.toFixed(1))}</span>
-                    <span className="mt-0.5 line-clamp-2 text-[12.5px] font-bold leading-6 transition-colors group-hover:text-violet">
+                    <span className="num block text-cap font-bold text-accent-600">امتیاز {toFa(r.score.toFixed(1))}</span>
+                    <span className="mt-0.5 line-clamp-2 text-small font-bold leading-6 transition-colors group-hover:text-accent-600">
                       {r.title}
                     </span>
                   </span>
@@ -176,7 +176,7 @@ export default async function ReviewDetailPage({ params }: Params) {
             </div>
             <Link
               href="/reviews"
-              className="mt-5 flex items-center justify-center gap-1.5 rounded-2xl bg-paper py-3 text-xs font-bold transition-colors hover:bg-ink hover:text-lime"
+              className="mt-5 flex items-center justify-center gap-1.5 rounded-2xl bg-paper py-3 text-meta font-bold transition-colors hover:bg-ink hover:text-accent-300"
             >
               همه بررسی‌ها
               <ArrowLeft className="h-3.5 w-3.5" />
@@ -185,7 +185,7 @@ export default async function ReviewDetailPage({ params }: Params) {
         </aside>
       </div>
 
-      <section className="mt-16">
+      <section className="mt-12 sm:mt-16">
         <h2 className="mb-6 text-xl font-black sm:text-2xl">بررسی‌های مرتبط</h2>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {related.map((r) => (
